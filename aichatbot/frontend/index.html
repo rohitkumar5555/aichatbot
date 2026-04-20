@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaChat AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <section class="auth-screen" id="authPanel">
+            <div class="auth-hero">
+                <p class="eyebrow">Secure Conversational Platform</p>
+                <h1>NovaChat AI</h1>
+            </div>
+
+            <div class="auth-card">
+                <div class="brand-line">
+                    <div class="brand-badge">N</div>
+                    <div>
+                        <h2>Welcome back</h2>
+                        <p>Sign in ya account create karke chat start kijiye.</p>
+                    </div>
+                </div>
+
+                <div class="tab-row">
+                    <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" id="registerTab" onclick="switchTab('register')">Register</button>
+                </div>
+
+                <div id="statusMessage" class="status-message"></div>
+
+                <form id="loginForm" class="form-panel">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" type="email" placeholder="demo@chat.com" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" placeholder="123456" required>
+
+                    <button type="button" class="primary-btn" onclick="login()">Login to Dashboard</button>
+                </form>
+
+                <form id="registerForm" class="form-panel hidden">
+                    <label for="registerName">Name</label>
+                    <input id="registerName" type="text" placeholder="Rohit Kumar" required>
+
+                    <label for="registerEmail">Email</label>
+                    <input id="registerEmail" type="email" placeholder="name@example.com" required>
+
+                    <label for="registerPassword">Password</label>
+                    <input id="registerPassword" type="password" placeholder="Minimum 6 characters" required>
+
+                    <button type="button" class="primary-btn" onclick="registerUser()">Create Account</button>
+                </form>
+
+                <button type="button" class="support-link-btn" onclick="toggleSupportPanel()">Support</button>
+            </div>
+        </section>
+
+        <section class="chat-screen hidden" id="chatPanel">
+            <aside class="app-sidebar">
+                <div class="sidebar-top">
+                    <div class="sidebar-brand">
+                        <div class="brand-badge">N</div>
+                        <div>
+                            <span class="sidebar-label">Workspace</span>
+                            <h2>NovaChat</h2>
+                        </div>
+                    </div>
+
+                    <button class="new-chat-btn" onclick="resetConversation()">New Chat</button>
+
+                    <div class="history-card">
+                        <span class="sidebar-label">Recent Chats</span>
+                        <div id="historyList" class="history-list"></div>
+                    </div>
+
+                    <button class="account-card" type="button">
+                        <span class="sidebar-label">Logged In Account</span>
+                        <strong id="welcomeName">Demo User</strong>
+                        <p id="welcomeText">demo@chat.com</p>
+                    </button>
+                </div>
+
+                <button class="support-link-btn sidebar-support-btn" type="button" onclick="toggleSupportPanel()">Support</button>
+                <button class="ghost-btn" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="chat-workspace">
+                <header class="workspace-header">
+                    <div>
+                        <p class="eyebrow">Conversation</p>
+                        <h1>Ask anything</h1>
+                    </div>
+                    <div class="header-actions">
+                        <div class="mode-switch-wrap">
+                            <span class="mode-label" id="modeBadge">Rules Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="aiToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="suggestion-strip" id="suggestions">
+                    <button class="suggestion-card" onclick="fillSuggestion('Apne project ka simple introduction do')">
+                        Project introduction
+                    </button>
+                    <button class="suggestion-card" onclick="fillSuggestion('Login system kaise kaam karta hai?')">
+                        Login system
+                    </button>
+                    <button class="suggestion-card" onclick="fillSuggestion('Database connection ka explanation do')">
+                        Database connection
+                    </button>
+                    <button class="suggestion-card" onclick="fillSuggestion('AI mode aur rules mode me difference batao')">
+                        AI vs rules mode
+                    </button>
+                </section>
+
+                <section class="messages" id="messages">
+                    <div class="message bot">
+                        <div class="avatar">AI</div>
+                        <div class="message-content">
+                            <div class="bubble">
+                                Hello! Main NovaChat hoon. Aap mujhse is project ka architecture, Java backend, MySQL integration, login system, ya AI mode ke baare me pooch sakte hain.
+                            </div>
+                            <span class="meta">Assistant</span>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="composer-shell">
+                    <div class="composer-box">
+                        <textarea id="msg" rows="1" placeholder="Message NovaChat..." onkeydown="handleKey(event)"></textarea>
+                        <div class="composer-actions">
+                            <span class="composer-hint">Enter to send, Shift + Enter for new line</span>
+                            <button class="primary-btn send-btn" onclick="sendMsg()">Send</button>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </section>
+
+        <div class="support-card hidden" id="supportPanel">
+            <span class="sidebar-label">Support</span>
+            <p>Rohit Kumar Support</p>
+            <p>WhatsApp: 7484803165</p>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
